@@ -149,3 +149,13 @@
     font-family: var(--font-sans);
   }
 }
+
+@utility bg-cover-shade {
+  background-image: linear-gradient(
+    to bottom,
+    oklch(0.2 0.03 155 / 0.55) 0%,
+    oklch(0.2 0.03 155 / 0) 28%,
+    oklch(0.2 0.03 155 / 0) 45%,
+    oklch(0.2 0.03 155 / 0.85) 100%
+  );
+}
