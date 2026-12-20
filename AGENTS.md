@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Library rules (borrow, return, book edits) are pure functions in `src/lib/library.ts`, tested in `src/test/library.test.ts`; UI calls them only through `useLibrary()` (`src/hooks/use-library.tsx`). Why: one place to swap demo data for a real backend.
+- Accounts and data are in-memory demo data (no backend); role pages are gated by `AppShell`'s `role` prop. Why: the user asked for mock data; replace with real sign-in and server checks before storing real data.

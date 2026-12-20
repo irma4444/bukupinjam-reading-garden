@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as KatalogRouteImport } from './routes/katalog'
+import { Route as PinjamanRouteImport } from './routes/pinjaman'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminBukuRouteImport } from './routes/admin.buku'
+import { Route as AdminPeminjamanRouteImport } from './routes/admin.peminjaman'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KatalogRoute = KatalogRouteImport.update({
+  id: '/katalog',
+  path: '/katalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PinjamanRoute = PinjamanRouteImport.update({
+  id: '/pinjaman',
+  path: '/pinjaman',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminBukuRoute = AdminBukuRouteImport.update({
+  id: '/admin/buku',
+  path: '/admin/buku',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminPeminjamanRoute = AdminPeminjamanRouteImport.update({
+  id: '/admin/peminjaman',
+  path: '/admin/peminjaman',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/katalog': typeof KatalogRoute
+  '/pinjaman': typeof PinjamanRoute
+  '/admin/buku': typeof AdminBukuRoute
+  '/admin/peminjaman': typeof AdminPeminjamanRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/katalog': typeof KatalogRoute
+  '/pinjaman': typeof PinjamanRoute
+  '/admin/buku': typeof AdminBukuRoute
+  '/admin/peminjaman': typeof AdminPeminjamanRoute
+  '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/katalog': typeof KatalogRoute
+  '/pinjaman': typeof PinjamanRoute
+  '/admin/buku': typeof AdminBukuRoute
+  '/admin/peminjaman': typeof AdminPeminjamanRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/katalog'
+    | '/pinjaman'
+    | '/admin/buku'
+    | '/admin/peminjaman'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/katalog'
+    | '/pinjaman'
+    | '/admin/buku'
+    | '/admin/peminjaman'
+    | '/admin'
+  id:
+    | '__root__'
+    | '/'
+    | '/katalog'
+    | '/pinjaman'
+    | '/admin/buku'
+    | '/admin/peminjaman'
+    | '/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  KatalogRoute: typeof KatalogRoute
+  PinjamanRoute: typeof PinjamanRoute
+  AdminBukuRoute: typeof AdminBukuRoute
+  AdminPeminjamanRoute: typeof AdminPeminjamanRoute
+  AdminIndexRoute: typeof AdminIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/katalog': {
+      id: '/katalog'
+      path: '/katalog'
+      fullPath: '/katalog'
+      preLoaderRoute: typeof KatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pinjaman': {
+      id: '/pinjaman'
+      path: '/pinjaman'
+      fullPath: '/pinjaman'
+      preLoaderRoute: typeof PinjamanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/buku': {
+      id: '/admin/buku'
+      path: '/admin/buku'
+      fullPath: '/admin/buku'
+      preLoaderRoute: typeof AdminBukuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/peminjaman': {
+      id: '/admin/peminjaman'
+      path: '/admin/peminjaman'
+      fullPath: '/admin/peminjaman'
+      preLoaderRoute: typeof AdminPeminjamanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  KatalogRoute: KatalogRoute,
+  PinjamanRoute: PinjamanRoute,
+  AdminBukuRoute: AdminBukuRoute,
+  AdminPeminjamanRoute: AdminPeminjamanRoute,
+  AdminIndexRoute: AdminIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
